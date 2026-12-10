@@ -1,0 +1,499 @@
+/* ===== Perbaikan responsif HP (layar <= 768px) KuroneStore =====
+   File ini dimuat PALING AKHIR agar mengalahkan aturan desktop di stylesheet lain. */
+
+html {
+    background: #0b0b0e;
+}
+
+@media (max-width: 768px) {
+
+    /* ---------- NAVBAR: satu baris (menu | logo | Masuk Daftar) ---------- */
+    .navbar {
+        height: 64px !important;
+        min-height: 64px !important;
+        padding: 0 12px !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+    }
+
+    .navbar .menu-toggle {
+        order: 0 !important;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #ffffff;
+        font-size: 24px;
+        line-height: 1;
+        position: relative;
+        z-index: 10001;
+    }
+
+    .navbar .logo {
+        order: 1 !important;
+        display: flex !important;
+        position: static !important;
+        align-items: center;
+        gap: 7px;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .navbar .logo-c {
+        position: static !important;
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px;
+    }
+
+    .navbar .brand-text {
+        position: static !important;
+        transform: none !important;
+        align-items: flex-start !important;
+        min-width: 0;
+    }
+
+    .navbar .main-title {
+        font-size: 15px !important;
+        line-height: 1 !important;
+        white-space: nowrap;
+    }
+
+    .navbar .sub-titel {
+        font-size: 7px !important;
+        margin-top: 3px !important;
+    }
+
+    .navbar .auth-buttons {
+        order: 2 !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        margin-left: auto;
+        padding-left: 0 !important;
+        gap: 6px !important;
+        justify-content: flex-end;
+    }
+
+    .navbar .auth-buttons .btn-login,
+    .navbar .auth-buttons .btn-regist {
+        min-height: 32px;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Setelah login: nama pengguna disembunyikan di HP agar tidak sesak */
+    .navbar .auth-buttons .nav-username {
+        display: none !important;
+    }
+
+    /* ---------- MENU GESER: di bawah navbar, tidak menimpa tombol ---------- */
+    .navbar .nav-links {
+        position: fixed !important;
+        top: 64px !important;
+        left: -110%;
+        width: 250px !important;
+        height: calc(100vh - 64px) !important;
+        height: calc(100dvh - 64px) !important;
+        padding: 24px 24px 30px !important;
+        gap: 20px !important;
+        background: #111111 !important;
+        border-right: 1px solid #24242c;
+        z-index: 9990 !important;
+        transition: left 0.3s ease !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .navbar .nav-links.active {
+        left: 0 !important;
+    }
+
+    .menu-overlay {
+        top: 64px !important;
+        z-index: 9980 !important;
+    }
+
+    /* ---------- ISI HALAMAN: mulai tepat di bawah navbar ---------- */
+    main {
+        padding-top: 64px !important;
+    }
+
+    /* ---------- DAFTAR AKUN: hero ringkas + kolom cari menempel di bawahnya ---------- */
+    .catalog-hero {
+        height: 235px !important;
+        margin-top: 0 !important;
+    }
+
+    .catalog-hero-img {
+        object-position: 72% center;
+    }
+
+    .catalog-hero-overlay {
+        background: linear-gradient(90deg, rgba(7, 7, 12, 0.88) 0%, rgba(7, 7, 12, 0.52) 60%, rgba(7, 7, 12, 0.15) 100%) !important;
+    }
+
+    .catalog-hero-content {
+        left: 16px !important;
+        right: 16px !important;
+        max-width: 280px;
+    }
+
+    .catalog-hero-label {
+        font-size: 9px !important;
+        letter-spacing: 1.5px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .catalog-hero-content h1 {
+        font-size: 22px !important;
+        line-height: 1.12 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .catalog-hero-desc {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .catalog-hero-content .btn-secondary {
+        padding: 8px 14px !important;
+        font-size: 11px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Isi dibuat kolom: kolom cari naik tepat di bawah hero, judul menyusul */
+    .catalog-section {
+        padding: 0 0 28px !important;
+    }
+
+    .catalog-inner {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .catalog-filters {
+        order: -1;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 128px auto;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 10px 12px;
+        background: #111111;
+        border-bottom: 1px solid #23232b;
+    }
+
+    .catalog-filters input,
+    .catalog-filters select {
+        width: 100%;
+        min-width: 0 !important;
+        padding: 11px 10px !important;
+        flex: none !important;
+    }
+
+    .catalog-filters select {
+        font-size: 14px !important;
+    }
+
+    .catalog-filters button {
+        padding: 11px 14px !important;
+    }
+
+    .catalog-filters .catalog-reset {
+        grid-column: 1 / -1;
+        text-align: right;
+        font-size: 13px;
+    }
+
+    .catalog-section .section-titel {
+        margin: 18px 16px 14px !important;
+    }
+
+    .catalog-section .section-titel h2 {
+        font-size: 24px !important;
+    }
+
+    .catalog-section .section-titel p {
+        font-size: 11px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .catalog-section .catalog-subtitle {
+        margin-top: 4px !important;
+    }
+
+    .catalog-section .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        margin: 0 !important;
+        padding: 0 12px;
+        gap: 12px !important;
+    }
+
+    .catalog-section .catalog-card {
+        padding: 12px;
+    }
+
+    .catalog-section .catalog-info h3 {
+        font-size: 14px;
+    }
+
+    .catalog-section .catalog-info strong {
+        font-size: 15px;
+    }
+
+    .catalog-section .catalog-buy {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .catalog-pagination,
+    .empty-state {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* ---------- BERANDA & SEMUA BAGIAN ---------- */
+    .home-hero {
+        margin-top: 0 !important;
+        padding: 12px 12px 0 !important;
+    }
+
+    .home-hero .heroSwiper {
+        border-radius: 14px;
+    }
+
+    .search-wrapper {
+        margin: 12px auto 0 !important;
+        padding: 0 !important;
+    }
+
+    .home-hero .search-box input,
+    .home-hero .search-box button {
+        height: 46px !important;
+    }
+
+    .home-hero .search-box button {
+        width: 100px !important;
+        border-radius: 10px !important;
+    }
+
+    .home-hero .search-box input {
+        border-radius: 10px !important;
+        padding: 0 14px !important;
+    }
+
+    .section-title {
+        margin-bottom: 16px !important;
+    }
+
+    .section-title h2 {
+        font-size: 24px !important;
+    }
+
+    .section-title p {
+        font-size: 11px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .section-titel {
+        margin-bottom: 20px !important;
+    }
+
+    .section-titel h2 {
+        font-size: 24px !important;
+    }
+
+    .section-titel p {
+        font-size: 11px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .feature-section,
+    .account-section,
+    .testimoni-section {
+        padding: 32px 16px !important;
+    }
+
+    .feature-container {
+        margin-top: 0 !important;
+        gap: 12px !important;
+    }
+
+    .footer {
+        padding-top: 32px !important;
+    }
+
+    .footer-container {
+        padding: 0 20px 24px !important;
+        gap: 22px !important;
+    }
+
+    .footer-brand h2 {
+        font-size: 24px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .footer-bottom {
+        padding: 16px !important;
+    }
+
+    /* ---------- DETAIL AKUN ---------- */
+    .detail-page {
+        padding: 14px 14px 22px !important;
+    }
+
+    .detail-breadcrumb {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .detail-container {
+        gap: 14px !important;
+    }
+
+    .detail-gallery {
+        padding: 12px !important;
+        border-radius: 16px !important;
+    }
+
+    .main-image {
+        height: 250px !important;
+    }
+
+    .thumb {
+        width: 62px !important;
+        height: 62px !important;
+    }
+
+    .thumbnail-list {
+        margin-top: 12px !important;
+        gap: 10px !important;
+    }
+
+    .detail-info {
+        padding: 18px !important;
+        border-radius: 16px !important;
+    }
+
+    .detail-info h1 {
+        font-size: 22px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .detail-info h2 {
+        font-size: 28px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .badge {
+        padding: 5px 14px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .info-item {
+        padding: 11px !important;
+    }
+
+    .info-item strong {
+        font-size: 14px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-buy {
+        margin-top: 18px !important;
+        padding: 14px !important;
+    }
+
+    .description-section {
+        padding: 0 14px 20px !important;
+    }
+
+    .description-card {
+        padding: 18px !important;
+        border-radius: 16px !important;
+    }
+
+    .description-card h2 {
+        font-size: 20px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .related {
+        padding: 0 14px 28px !important;
+    }
+
+    .related h2 {
+        font-size: 22px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .related-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    .related-card img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .related-body {
+        padding: 12px !important;
+    }
+
+    .related-body h3 {
+        font-size: 13px;
+    }
+
+    .related-body a {
+        padding: 8px 12px !important;
+        font-size: 12px;
+    }
+
+    /* Font 16px pada kolom isian mencegah iPhone memperbesar layar saat mengetik */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* ---------- POP UP MASUK/DAFTAR ---------- */
+    .auth-modal {
+        align-items: flex-start !important;
+        padding: 12px !important;
+    }
+
+    .auth-dialog {
+        margin-top: 8px;
+        max-height: calc(100vh - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .catalog-section .catalog-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar .main-title {
+        font-size: 13px !important;
+    }
+
+    .navbar .auth-buttons .btn-login,
+    .navbar .auth-buttons .btn-regist {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+    }
+}

@@ -1,0 +1,210 @@
+/* ================= HOME PAGE ================= */
+
+.home-hero {
+    margin-top: 0;
+    padding: 25px 25px 10px;
+    background-color: #0b0b0e;
+}
+
+.heroSwiper {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.home-hero .swiper-slide {
+    width: 100%;
+}
+
+.home-banner {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* Search Bar Beranda */
+
+.search-wrapper {
+    max-width: 1200px;
+    margin: 22px auto 0;
+}
+
+.home-hero .search-box {
+    background-color: #111111;
+    border: 1px solid #24242c;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    gap: 12px;
+}
+
+.home-hero .search-box input {
+    flex: 1;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    padding: 0 20px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 16px;
+}
+
+.home-hero .search-box button {
+    width: 170px;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: #ff1493;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.home-hero .search-box button:hover {
+    background: #ff39aa;
+    color: #ffffff;
+}
+
+/* ================= CATEGORY (FF & ML CHARACTER CARDS) ================= */
+
+.category {
+    padding: 60px 80px 40px;
+    background-color: #0b0b0e;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #ffffff;
+    font-size: 40px;
+    margin: 0;
+}
+
+.section-title p {
+    color: #ff1493;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(240px, 380px));
+    justify-content: center;
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.category-card {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid #26262f;
+    background-color: #111111;
+    display: block;
+    text-decoration: none;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff1493;
+    box-shadow: 0 12px 30px rgba(255, 20, 147, 0.25);
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.06);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0.88) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+}
+
+.category-card span {
+    display: block;
+    text-align: center;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 1080px) {
+    .category {
+        padding: 48px 32px 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .category {
+        padding: 24px 12px 12px;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        aspect-ratio: 3 / 4;
+        border-radius: 14px;
+    }
+
+    .category-overlay {
+        padding: 14px 10px;
+    }
+
+    .category-card span {
+        font-size: clamp(13px, 3.6vw, 17px);
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .catalog-card {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .catalog-card h3 {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .catalog-card strong {
+        font-size: 13px;
+    }
+
+    .catalog-card p,
+    .catalog-card small {
+        font-size: 11px;
+    }
+}

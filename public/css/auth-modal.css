@@ -1,0 +1,161 @@
+/* ===== Pop up Masuk / Daftar NekoStore (tema pink) ===== */
+
+/* Lapisan penuh layar; tersembunyi sampai diberi class .open */
+.auth-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 20000; /* di atas navbar (9999) */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.auth-modal.open{ display: flex; }
+
+/* Latar belakang gelap dengan blur tipis */
+.auth-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 10, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+/* Kotak dialog; bisa di-scroll jika layar pendek */
+.auth-dialog{
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #111111;
+    border: 1px solid #2a2a33;
+    border-radius: 20px;
+    padding: 28px 32px 30px;
+    box-shadow: 0 0 40px rgba(255, 20, 147, 0.25);
+    animation: authPop 0.25s ease;
+}
+@keyframes authPop{
+    from{ opacity: 0; transform: translateY(14px) scale(0.97); }
+    to{ opacity: 1; transform: none; }
+}
+
+.auth-close{
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: 0;
+    color: #777;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.auth-close:hover{ color: #ff1493; transform: rotate(90deg); }
+
+/* Tab Masuk / Daftar */
+.auth-tabs{
+    display: flex;
+    gap: 6px;
+    background: #080808;
+    border-radius: 12px;
+    padding: 5px;
+    margin: 6px 34px 22px 0;
+}
+.auth-tab{
+    flex: 1;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #aaa;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.auth-tab.active{ background: #ff1493; color: #fff; }
+
+/* Hanya panel aktif yang tampil */
+.auth-panel{ display: none; }
+.auth-panel.active{ display: block; }
+
+.auth-panel h2{ color: #fff; font-size: 32px; margin: 0 0 6px; }
+.auth-subtitle{ color: #888; margin: 0 0 14px; }
+
+.auth-panel label{
+    display: block;
+    color: #ccc;
+    margin: 16px 0 8px;
+    font-size: 14px;
+}
+.auth-panel input:not([type="checkbox"]){
+    width: 100%;
+    padding: 15px 16px;
+    background: #080808;
+    border: 1px solid #23232b;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+.auth-panel input:not([type="checkbox"]):focus{
+    border-color: #ff1493;
+    box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.2);
+}
+
+/* Kolom password + ikon mata */
+.auth-password{ position: relative; }
+.auth-password input{ padding-right: 46px !important; }
+.auth-eye{
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+}
+.auth-eye:hover{ color: #ff1493; }
+
+.auth-panel .auth-remember{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #bbb;
+    margin: 14px 0 0;
+}
+
+.auth-submit{
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff1493;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.auth-submit:hover{ background: #ff39aa; box-shadow: 0 0 20px rgba(255, 20, 147, 0.5); }
+
+.auth-switch{ text-align: center; color: #999; margin: 18px 0 0; }
+.auth-switch a{ color: #ff1493; font-weight: bold; text-decoration: none; }
+.auth-switch a:hover{ color: #fff; }
+
+/* Pesan sukses / galat di dalam pop up */
+.auth-dialog .notice{ margin: 10px 0; font-size: 14px; }
+
+/* Cegah halaman di belakang ikut ter-scroll saat pop up terbuka */
+body.auth-open{ overflow: hidden; }
+
+@media (max-width: 480px){
+    .auth-dialog{ padding: 22px 18px 24px; border-radius: 16px; }
+    .auth-panel h2{ font-size: 26px; }
+}
+
+/* Tombol Masuk/Daftar di navbar kini berupa <button>; samakan font dengan tampilan sebelumnya */
+.auth-buttons button.btn-login,
+.auth-buttons button.btn-regist{
+    font-family: inherit;
+    font-size: inherit;
+}
